@@ -199,4 +199,4 @@ Contributions are welcome\! Please feel free to submit a Pull Request or open an
 
 ## 📄 License
 
-This project is licensed under the [MIT License](LICENSE).
+Copyright (c) 2025 Taha Zahit Hakyemez. Licensed under the MIT License; see [LICENSE](https://github.com/TahaZahit/EFCore.NoLock/blob/main/LICENSE) for the full text.
