@@ -7,8 +7,11 @@ namespace EFCore.NoLock.LinqToDb.Tests;
 /// </summary>
 public class NorthwindFixture : IAsyncLifetime
 {
-    public const string ConnectionString =
-        "Server=localhost,11433;Database=Northwind_LinqToDb;User Id=sa;Password=NoLock_Test123!;TrustServerCertificate=True;";
+    // One database per target framework: `dotnet test` runs the frameworks in parallel.
+    private static readonly string DatabaseName = $"Northwind_LinqToDb_Net{Environment.Version.Major}";
+
+    public static readonly string ConnectionString =
+        $"Server=localhost,11433;Database={DatabaseName};User Id=sa;Password=NoLock_Test123!;TrustServerCertificate=True;";
 
     private const string MasterConnectionString =
         "Server=localhost,11433;Database=master;User Id=sa;Password=NoLock_Test123!;TrustServerCertificate=True;";
@@ -27,7 +30,7 @@ public class NorthwindFixture : IAsyncLifetime
 
         await using (var cmd = masterConn.CreateCommand())
         {
-            cmd.CommandText = "IF NOT EXISTS (SELECT name FROM sys.databases WHERE name = 'Northwind_LinqToDb') CREATE DATABASE Northwind_LinqToDb;";
+            cmd.CommandText = $"IF NOT EXISTS (SELECT name FROM sys.databases WHERE name = '{DatabaseName}') CREATE DATABASE {DatabaseName};";
             await cmd.ExecuteNonQueryAsync();
         }
 

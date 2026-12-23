@@ -4,8 +4,10 @@
   "description": "Applies the SQL Server WITH (NOLOCK) table hint to individual LINQ queries via a fluent .WithNoLock() API, for EF Core and LinqToDB.",
   "excludeFolders": ["tests"],
   "rules": [
-    "Calling .WithNoLock() alone does nothing. The interceptor must be registered first: options.UseSqlServer(cs).AddInterceptors(new WithNoLockInterceptor()). Without it the query runs normally and no hint is applied.",
-    "The interceptor type lives in the EFCore.NoLock namespace; the .WithNoLock() extension method lives in EFCore.NoLock.Core. Both usings are needed.",
+    "Calling .WithNoLock() alone does nothing. For EF Core, register it first: options.UseSqlServer(cs).UseNoLock(). Without it the query runs normally and no hint is applied.",
+    "WithNoLockInterceptor is deprecated; use UseNoLock() instead and never register both.",
+    "Supports .NET 6 through .NET 11 with the matching EF Core major version. EF Core 11 requires EFCore.NoLock 2.3.0 or later.",
+    "UseNoLock() lives in the EFCore.NoLock namespace; the .WithNoLock() extension method lives in EFCore.NoLock.Core. Both usings are needed.",
     "Install EFCore.NoLock for Entity Framework Core, or EFCore.NoLock.LinqToDb for LinqToDB. EFCore.NoLock.Core is the shared engine and arrives as a transitive dependency — do not install it directly.",
     "SQL Server only. WITH (NOLOCK) is a T-SQL table hint and has no equivalent on other providers.",
     "The hint is applied per query, not per DbContext. Chain .WithNoLock() on the IQueryable you want it on.",

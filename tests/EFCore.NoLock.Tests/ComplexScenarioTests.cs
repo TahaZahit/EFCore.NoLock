@@ -20,8 +20,7 @@ namespace EFCore.NoLock.Tests;
 [Collection("Northwind")]
 public class ComplexScenarioTests(ITestOutputHelper output)
 {
-    private const string ConnectionString =
-        "Server=localhost,11433;Database=Northwind_EfCore;User Id=sa;Password=NoLock_Test123!;TrustServerCertificate=True;";
+    private static readonly string ConnectionString = NorthwindFixture.ConnectionString;
 
     // Mirrors kivi-api's QueryTaggerInterceptor: prepends APM comment tags at execution time,
     // after WithNoLockInterceptor has already transformed the SQL at CommandCreated.

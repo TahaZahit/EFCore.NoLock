@@ -14,8 +14,7 @@ namespace EFCore.NoLock.LinqToDb.Tests;
 [Collection("Northwind")]
 public class NorthwindLinqToDbIntegrationTests(ITestOutputHelper output)
 {
-    private const string ConnectionString =
-        "Server=localhost,11433;Database=Northwind_LinqToDb;User Id=sa;Password=NoLock_Test123!;TrustServerCertificate=True;";
+    private static readonly string ConnectionString = NorthwindFixture.ConnectionString;
 
     private static DataConnection CreateConnection()
     {

@@ -17,7 +17,7 @@ Unlike simple regex-based solutions, this library uses the official **Microsoft.
 - **📦 Easy to Use:** Simple `.WithNoLock()` extension method for `IQueryable`.
 - **🔄 Async Support:** Fully supports `ToListAsync`, `FirstOrDefaultAsync`, and other async operations.
 - **🔌 Multi-ORM:** Works with both Entity Framework Core and LinqToDB.
-- **✅ Compatibility:** .NET 6, .NET 7, .NET 8, .NET 9 and .NET 10.
+- **✅ Compatibility:** .NET 6, .NET 7, .NET 8, .NET 9, .NET 10 and .NET 11.
 
 ## 📦 Packages
 
@@ -42,6 +42,21 @@ dotnet add package EFCore.NoLock.LinqToDb
 ```
 
 > Both packages automatically include `EFCore.NoLock.Core` as a transitive dependency.
+
+### Supported versions
+
+Each target framework is built against the matching EF Core major version:
+
+| Target framework | EF Core | `EFCore.NoLock` |
+|---|---|---|
+| .NET 11 | 11.x | 2.3.0 or later |
+| .NET 10 | 10.x | 2.1.1 or later |
+| .NET 9 | 9.x | 2.0.0 or later |
+| .NET 8 | 8.x | 2.0.0 or later |
+| .NET 7 | 7.x | 2.0.0 or later |
+| .NET 6 | 6.x | 2.0.0 or later |
+
+> **Upgrading to EF Core 11?** Upgrade `EFCore.NoLock` to 2.3.0 or later with it. No code changes are needed for this library. EF Core 11 itself moves to `Microsoft.Data.SqlClient` 7 and raises the default SQL Server compatibility level to 160; see the [EF Core 11 breaking changes](https://learn.microsoft.com/ef/core/what-is-new/ef-core-11.0/breaking-changes).
 
 ## 💻 Usage — Entity Framework Core
 

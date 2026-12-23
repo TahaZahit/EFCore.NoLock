@@ -17,8 +17,7 @@ namespace EFCore.NoLock.Tests;
 [Collection("Northwind")]
 public class GeneratorScenarioTests(ITestOutputHelper output)
 {
-    private const string ConnectionString =
-        "Server=localhost,11433;Database=Northwind_EfCore;User Id=sa;Password=NoLock_Test123!;TrustServerCertificate=True;";
+    private static readonly string ConnectionString = NorthwindFixture.ConnectionString;
 
     private static readonly Regex TableRef = new(@"(?:FROM|JOIN)\s+\[\w+\]\s+AS\s+\[\w+\]", RegexOptions.IgnoreCase | RegexOptions.Compiled);
 
@@ -126,4 +125,26 @@ public class GeneratorScenarioTests(ITestOutputHelper output)
             Assert.DoesNotContain("NOLOCK", sql, StringComparison.OrdinalIgnoreCase);
         }
     }
+
+#if NET11_0_OR_GREATER
+    /// <summary>EF Core 11 translates <c>Queryable.FullJoin</c> to FULL JOIN; both sides must be hinted.</summary>
+    [Fact]
+    public async Task Generator_FullJoin_Both_Tables_Hinted()
+    {
+        var (ctx, logs) = Create();
+        await using var _ = ctx;
+
+        await ctx.Products.AsNoTracking()
+            .FullJoin(ctx.Categories, p => p.CategoryID, c => (int?)c.CategoryID,
+                (p, c) => new { Product = p!.ProductName, Category = c!.CategoryName })
+            .WithNoLock()
+            .ToListAsync();
+
+        var sql = Executed(logs, "Products").Single();
+        output.WriteLine(sql);
+        Assert.Contains("FULL JOIN", sql, StringComparison.OrdinalIgnoreCase);
+        Assert.Equal(2, TableRef.Matches(sql).Count);
+        Assert.Equal(2, Regex.Matches(sql, Regex.Escape("WITH (NOLOCK)")).Count);
+    }
+#endif
 }

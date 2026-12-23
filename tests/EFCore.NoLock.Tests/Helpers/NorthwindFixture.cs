@@ -7,8 +7,11 @@ namespace EFCore.NoLock.Tests.Helpers;
 /// </summary>
 public class NorthwindFixture : IAsyncLifetime
 {
-    public const string ConnectionString =
-        "Server=localhost,11433;Database=Northwind_EfCore;User Id=sa;Password=NoLock_Test123!;TrustServerCertificate=True;";
+    // One database per target framework: `dotnet test` runs the frameworks in parallel.
+    private static readonly string DatabaseName = $"Northwind_EfCore_Net{Environment.Version.Major}";
+
+    public static readonly string ConnectionString =
+        $"Server=localhost,11433;Database={DatabaseName};User Id=sa;Password=NoLock_Test123!;TrustServerCertificate=True;";
 
     private const string MasterConnectionString =
         "Server=localhost,11433;Database=master;User Id=sa;Password=NoLock_Test123!;TrustServerCertificate=True;";
@@ -31,7 +34,7 @@ public class NorthwindFixture : IAsyncLifetime
         // Create DB if not exists
         await using (var cmd = masterConn.CreateCommand())
         {
-            cmd.CommandText = "IF NOT EXISTS (SELECT name FROM sys.databases WHERE name = 'Northwind_EfCore') CREATE DATABASE Northwind_EfCore;";
+            cmd.CommandText = $"IF NOT EXISTS (SELECT name FROM sys.databases WHERE name = '{DatabaseName}') CREATE DATABASE {DatabaseName};";
             await cmd.ExecuteNonQueryAsync();
         }
 

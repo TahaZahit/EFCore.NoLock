@@ -13,8 +13,7 @@ namespace EFCore.NoLock.Tests;
 [Collection("Northwind")]
 public partial class NoLockSqlVerificationTests(ITestOutputHelper output)
 {
-    private const string ConnectionString =
-        "Server=localhost,11433;Database=Northwind_EfCore;User Id=sa;Password=NoLock_Test123!;TrustServerCertificate=True;";
+    private static readonly string ConnectionString = NorthwindFixture.ConnectionString;
 
     private static (NorthwindDbContext context, SqlCaptureInterceptor spy) CreateWithSpy()
     {
